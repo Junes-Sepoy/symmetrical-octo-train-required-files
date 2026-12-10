@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Borel&family=EB+Garamond:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=13">
 <script>document.documentElement.className += " js";</script>
 </head>
 <body class="shop-page">
@@ -81,7 +81,17 @@
             For your head. And your headbanging.
           </p>
 
-          <button type="button" class="pill pill-lg submit-btn shop-btn" id="goToDelivery" disabled aria-disabled="true">Sold out</button>
+          <div class="qty-row">
+            <span class="qty-label" id="qtyLabel">Quantity</span>
+            <div class="qty-control" role="group" aria-labelledby="qtyLabel">
+              <button type="button" class="qty-btn" id="qtyMinus" aria-label="One fewer">&minus;</button>
+              <input type="number" class="qty-input" id="qty" value="1" min="1" max="10" step="1"
+                     inputmode="numeric" aria-label="Quantity">
+              <button type="button" class="qty-btn" id="qtyPlus" aria-label="One more">+</button>
+            </div>
+          </div>
+
+          <button type="button" class="pill pill-lg submit-btn shop-btn" id="goToDelivery">Buy now</button>
         </div>
       </div>
     </section>
@@ -194,6 +204,29 @@
           </form>
         </div>
 
+        <aside class="order-summary" aria-label="Order summary" data-reveal>
+          <h3 class="summary-title">Order summary</h3>
+          <dl class="summary-lines">
+            <div class="summary-line">
+              <dt data-summary="name">Metal Health Cap</dt>
+              <dd>&#8377;<span data-summary="unit"></span> &times; <span data-summary="qty"></span></dd>
+            </div>
+            <div class="summary-line">
+              <dt>Subtotal</dt>
+              <dd>&#8377;<span data-summary="subtotal"></span></dd>
+            </div>
+            <div class="summary-line">
+              <dt>Shipping</dt>
+              <dd data-summary="shipping"></dd>
+            </div>
+          </dl>
+          <p class="summary-total">
+            <span>Total</span>
+            <span>&#8377;<span data-summary="total"></span></span>
+          </p>
+          <button type="button" class="text-btn summary-edit" data-summary-edit>Change quantity</button>
+        </aside>
+
       </div>
     </section>
 
@@ -205,39 +238,9 @@
         <div class="checkout-main">
           <p class="step-eyebrow">Step 2 of 2</p>
           <h2 class="step-title">Payment</h2>
-          <p class="step-intro">Your delivery details are saved. Pay below to place the order, and you'll see the amount and confirm it before anything is charged.</p>
+          <p class="step-intro">Your delivery details are saved. Check the summary, then pay to place the order.</p>
 
-          <div class="pay-handoff">
-            <p class="pay-handoff-lead">Everything below is handled by Razorpay:</p>
-            <ul class="pay-accepted">
-              <li>UPI, including Google Pay, PhonePe, Paytm and any other UPI app</li>
-              <li>Debit and credit cards, including Visa, Mastercard, RuPay, Amex</li>
-              <li>Net banking, wallets and EMI</li>
-            </ul>
-
-            <!-- Razorpay hosted payment button. The amount charged is set
-                 in your Razorpay dashboard against this button ID. It cannot
-                 report back to the page, so the customer confirms below. -->
-            <div class="razorpay-button-wrap" id="razorpayButtonWrap">
-              <form>
-                <script src="https://checkout.razorpay.com/v1/payment-button.js"
-                        data-payment_button_id="pl_TVC7oYZyelKsEx" async></script>
-              </form>
-            </div>
-
-            <div class="pay-actions" id="paidActions">
-              <button type="button" class="text-btn" id="paidAlready">I've completed the payment</button>
-            </div>
-
-            <p class="pay-fallback" id="payFallback" hidden>
-              The payment window couldn't load. Reload the page, or write to
-              <a href="mailto:hello@kahamind.com">hello@kahamind.com</a> and we'll send you a payment link.
-            </p>
-          </div>
-
-          <div id="paymentError" class="form-error" hidden></div>
-
-          <div class="step-actions">
+          <div class="step-actions step-actions-top">
             <button type="button" class="text-btn" id="backToDelivery">&larr; Edit delivery details</button>
           </div>
 
@@ -251,7 +254,44 @@
             <a href="terms-and-conditions.html">Terms &amp; Conditions</a> and
             <a href="cancellation-and-refund-policy.html">Cancellation &amp; Refund Policy</a>.
           </p>
+
+          <div class="pay-actions">
+            <button type="button" class="pill pill-lg submit-btn shop-btn" id="payNow">
+              Pay &#8377;<span id="payAmountLabel">1,499</span>
+            </button>
+            <p class="pay-note">The Razorpay window opens on this page. Nothing is charged until you confirm it there.</p>
+          </div>
+
+          <p class="pay-fallback" id="payFallback" hidden>
+            The payment window couldn't load. Reload the page, or write to
+            <a href="mailto:hello@kahamind.com">hello@kahamind.com</a> and we'll send you a payment link.
+          </p>
+
+          <div id="paymentError" class="form-error" hidden></div>
         </div>
+
+        <aside class="order-summary" aria-label="Order summary" data-reveal>
+          <h3 class="summary-title">Order summary</h3>
+          <dl class="summary-lines">
+            <div class="summary-line">
+              <dt data-summary="name">Metal Health Cap</dt>
+              <dd>&#8377;<span data-summary="unit"></span> &times; <span data-summary="qty"></span></dd>
+            </div>
+            <div class="summary-line">
+              <dt>Subtotal</dt>
+              <dd>&#8377;<span data-summary="subtotal"></span></dd>
+            </div>
+            <div class="summary-line">
+              <dt>Shipping</dt>
+              <dd data-summary="shipping"></dd>
+            </div>
+          </dl>
+          <p class="summary-total">
+            <span>Total</span>
+            <span>&#8377;<span data-summary="total"></span></span>
+          </p>
+          <button type="button" class="text-btn summary-edit" data-summary-edit>Change quantity</button>
+        </aside>
 
       </div>
     </section>
@@ -265,11 +305,12 @@
         <h2 class="step-title">Order received</h2>
         <p class="done-text">
           Thanks, <span id="doneName">friend</span>. We have your delivery details and
-          a copy has gone to <span id="doneEmail">your email</span>.
+          we'll write to <span id="doneEmail">your email</span> when your order ships.
         </p>
         <p class="done-id" id="doneOrderLine" hidden>Your order number: <strong id="doneOrderId"></strong></p>
+        <p class="done-id" id="doneSummaryLine" hidden><span id="doneQty"></span> &middot; &#8377;<span id="doneTotal"></span> paid</p>
         <p class="form-error" id="doneWarning" hidden></p>
-        <p class="done-id">A confirmation is on its way to your inbox, and Razorpay will email you a payment receipt separately.</p>
+        <p class="done-id">Razorpay will email you a payment receipt. Keep your order number handy if you need to write to us.</p>
         <p class="done-text">
           Questions about your order? Write to
           <a href="mailto:hello@kahamind.com">hello@kahamind.com</a>.
@@ -289,7 +330,6 @@
       <p class="footer-contact" data-reveal>Reach out to us at<br><a href="mailto:hello@kahamind.com">hello@kahamind.com</a></p>
       <p class="footer-legal" data-reveal>
         &copy; 2026 Kahamind Healthcare Private Limited<br>
-        Trading as Kaha Mind<br>
         No. 516, Krishvi Aspire, Binnamangala Extension, CMH Road, Indiranagar 1st Stage, Bangalore, Karnataka 560038<br>
         CIN: U85300KA2018PTC111157
       </p>
@@ -455,7 +495,8 @@
     })();
   </script>
 
-  <!-- checkout step logic, unchanged -->
-  <script src="shop.js"></script>
+  <!-- Razorpay Checkout, then the step logic that drives it -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="shop.js?v=2"></script>
 </body>
 </html>

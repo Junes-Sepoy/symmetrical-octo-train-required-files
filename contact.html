@@ -9,6 +9,44 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Borel&family=EB+Garamond:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css?v=12">
 <script>document.documentElement.className += " js";</script>
+<style>
+/* consent checkbox: move into styles.css with the rest of the site's CSS */
+.contact-form .form-consent {
+  margin-top: 2.5rem;
+}
+.contact-form .consent-label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+}
+.contact-form .consent-label input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  min-width: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid currentColor; /* match the other form boxes' line thickness */
+  border-radius: 4px;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 75%;
+  cursor: pointer;
+}
+.contact-form .consent-label input[type="checkbox"]:checked {
+  background-color: currentColor;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E");
+}
+.contact-form .consent-label input[type="checkbox"]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+</style>
 </head>
 <body class="contact-page">
 
@@ -164,6 +202,13 @@
           <label for="referral">Do you know anyone who has taken therapy with us? *</label>
           <textarea id="referral" name="Do you know anyone who has taken therapy with us?" rows="2" required></textarea>
         </div>
+        
+        <div class="form-group form-consent">
+          <label class="consent-label" for="consent">
+            <input type="checkbox" id="consent" name="Consent" value="Yes" required>
+            <span>I consent to Kaha Mind collecting, storing, and using my personal information to provide me with therapy services and for related administrative purposes.*</span>
+          </label>
+        </div>
 
         <div class="form-actions">
           <button type="submit" class="pill pill-lg submit-btn">Send Message</button>
@@ -185,7 +230,6 @@
       <p class="footer-contact" data-reveal>Reach out to us at<br><a href="mailto:hello@kahamind.com">hello@kahamind.com</a></p>
       <p class="footer-legal" data-reveal>
         &copy; 2026 Kahamind Healthcare Private Limited<br>
-        Trading as Kaha Mind<br>
         No. 516, Krishvi Aspire, Binnamangala Extension, CMH Road, Indiranagar 1st Stage, Bangalore, Karnataka 560038<br>
         CIN: U85300KA2018PTC111157
       </p>
