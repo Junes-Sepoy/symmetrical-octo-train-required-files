@@ -3511,7 +3511,7 @@ html:not(.js) .book-btn { opacity: 1; }
 }
 
 .legal-page .page-hero { padding-bottom: var(--space-lg); }
-.legal-page .page-title { font-size: var(--fs-h1); }
+
 
 .legal-page .faq-answer ul {
   margin: 0 0 var(--space-md);
@@ -3550,6 +3550,4 @@ html:not(.js) .book-btn { opacity: 1; }
   .footer-col { flex: 1 1 40%; }
 }
 .legal-updated a { text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 640px) {
-  .legal-page .page-title.shop-policy-title { font-size: 9vw; }
-}
+
