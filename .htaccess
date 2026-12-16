@@ -7,3 +7,4 @@ RewriteRule ^terms-and-conditions/?$            terms-and-conditions.html [L]
 RewriteRule ^cancellation-and-refund-policy/?$  cancellation-and-refund-policy.html [L]
 # the old site also used this slug for the refund page
 RewriteRule ^refund-and-cancellation-policy/?$  cancellation-and-refund-policy.html [L]
+RewriteRule ^shop-purchase-and-refund-policy/?$   shop-purchase-and-refund-policy.html [L]
