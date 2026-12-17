@@ -3551,3 +3551,8 @@ html:not(.js) .book-btn { opacity: 1; }
 }
 .legal-updated a { text-decoration: underline; text-underline-offset: 3px; }
 
+
+/* policy pages: a little more room above the title on phones */
+@media (max-width: 640px) {
+  .legal-page .page-hero { padding-top: 64px; }
+}
