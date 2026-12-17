@@ -3742,3 +3742,5 @@ html:not(.js) .book-btn { opacity: 1; }
 @media (max-width: 640px) {
   .legal-page .page-hero { padding-top: 64px; }
 }
+
+.shop-page .ship-note { margin-top: var(--space-md); }
