@@ -21,8 +21,8 @@
     productName: "Metal Health Cap",
     unitPrice: 1499,     // rupees, display only
     shipping: 0,         // rupees, 0 = free
-    maxQty: 10,
-    lowStockAt: 5,       // at or below this the note reads "Only N left"
+    maxQty: 5,     // most units one order can hold (the server must enforce the same limit)
+    lowStockAt: 10,      // at or below this the note reads "Only N remaining"
     themeColor: "#cf2318"   // --signal-red, so the Razorpay window matches the site
   };
 
@@ -134,16 +134,13 @@
     // stock note, quantity picker and the Buy button
     var note = $("stockNote");
     if (note) {
-      if (state.stock === null) {
-        note.hidden = true;
-      } else {
-        note.hidden = false;
-        note.classList.toggle("is-low", state.stock > 0 && state.stock <= CONFIG.lowStockAt);
-        note.classList.toggle("is-out", state.stock <= 0);
-        note.textContent = state.stock <= 0 ? "Sold out"
-          : state.stock <= CONFIG.lowStockAt ? "Only " + state.stock + " left"
-          : state.stock + " in stock";
-      }
+      // shown only while 1..lowStockAt units remain; hidden above that, and at zero
+      // (at zero the Buy button itself says "Sold out")
+      var showNote = state.stock !== null && state.stock > 0 && state.stock <= CONFIG.lowStockAt;
+      note.hidden = !showNote;
+      note.classList.toggle("is-low", showNote);
+      note.classList.remove("is-out");
+      note.textContent = showNote ? "Only " + state.stock + " remaining" : "";
     }
     var qtyRow = document.querySelector(".qty-row");
     if (qtyRow) qtyRow.hidden = soldOut();
