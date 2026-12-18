@@ -3744,3 +3744,10 @@ html:not(.js) .book-btn { opacity: 1; }
 }
 
 .shop-page .ship-note { margin-top: var(--space-md); }
+
+/* shop intro: the manual line break after "In fact," is for desktop only.
+   On phones it forced a short, ragged first line, so let the text wrap naturally. */
+@media (max-width: 640px) {
+  .lede-break { display: none; }
+  .shop-page .page-lede { text-wrap: balance; }
+}
